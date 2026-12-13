@@ -44,7 +44,7 @@ class ListTasksController {
 }
   void addTaskInSublist(String titulo, Listtasks listaAtual) { // tarefas da lista atual serão decididas a partir das tarefas criadas nessa função
     Task novaTarefa = Task(id: _uuid.v4(), titulo: titulo);
-    listaAtual.tarefas.add(novaTarefa); // as tarefas são adicionadas na propriedade de "tarefas" pra rastrear tenho que salvar o valor da variavel em tarefas
+    listaAtual.tarefas.add(novaTarefa as TaskListSublist); // as tarefas são adicionadas na propriedade de "tarefas" pra rastrear tenho que salvar o valor da variavel em tarefas
     listaAtual.save();
     logger.d("Tarefa adicionada na lista: ${listaAtual.titulo}");
     logger.d("valor dentro de lista atual tarefas: ${listaAtual.tarefas}"); // não tem valor nenhum porque o valor so passa aexistir quando esata na tela do app la é criado aqui so ha a execução não da para eu armazernar o valor que n~çao existe numa variavel
@@ -60,7 +60,7 @@ class ListTasksController {
       .firstOrNull;
 
     if(listaCorreta != null) {
-      final Task? tarefaParaAtualizar = listaCorreta.tarefas
+      final TaskListSublist? tarefaParaAtualizar = listaCorreta.tarefas
         .where((t) => t.id == idDaTarefa)
         .firstOrNull;
 
@@ -80,18 +80,19 @@ class ListTasksController {
 
   void deletarSublistas(Listtasks lista) {
     lista.delete();
-  }
+  } 
+
   void updateTituloDaLista(int id, String newTitle) {
     final lista = listTasks.getAt(id) as Listtasks;
 
     final updateLista = (
       id: lista.id,
       titulo: newTitle,
-    );
+    ); // funnção não utilizada revisar utilidade
 
     listTasks.putAt(id, updateLista as Listtasks);
   }
   void deleteAllLists() {
     listTasks.clear();
-  }
-}
+  } // funnção não utilizada revisar utilidade
+} // quebrou todo o codigo por causa de ter atualizado a classe TaskListSublist vou ter que mexer em todo o codigo para corrigir

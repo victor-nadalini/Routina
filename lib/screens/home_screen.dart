@@ -7,7 +7,7 @@ import 'package:routina/controllers/plan_b_controller.dart';
 import 'package:provider/provider.dart';
 import 'package:routina/models/listTasks.dart';
 import 'package:routina/models/task.dart';
-import 'package:routina/controllers/list_controller.dart';
+import 'package:routina/controllers/sublists_controller.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
