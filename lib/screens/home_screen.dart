@@ -824,14 +824,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       setState(() {
                         if (inputNovaTarefa.isNotEmpty) {
                           if (tituloExibido != "Routina") {
-                            Listtasks listaAtual = _listTasksController
-                                .buscarListaPorId(tituloExibido);
-                            _listTasksController.addTaskInSublist(
-                              inputNovaTarefa,
-                              listaAtual,
-                            );
+                            _listTasksController.addTaskInSublist(inputNovaTarefa);
                             _controller.clear();
                             clicouNoCampo = false;
+                            logger.d("tarefa adicionada na sublista: $inputNovaTarefa");
                           } else {
                             _taskController.adicionarTarefa(inputNovaTarefa);
                             _controller.clear();
