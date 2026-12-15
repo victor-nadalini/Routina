@@ -49,7 +49,7 @@ void main() async {
     await Hive.openBox('PlanosB');
     await Hive.openBox('TasksAtivas');
     await Hive.openBox('TasksConcluidas');
-    await Hive.openBox('TaskListSublist');
+    await Hive.openBox<TaskListSublist>('tasklistsublist');
 
     
   } catch (e) {

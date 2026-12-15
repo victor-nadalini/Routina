@@ -340,7 +340,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
               SizedBox(height: 16),
 
-              ListView.builder(
+              ListView.builder( // as tarefas estão sendo criadas mas não exibidas aqui é onde tenho que configurar isso
                 shrinkWrap: true,
                 physics: NeverScrollableScrollPhysics(),
 
@@ -827,7 +827,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             _listTasksController.addTaskInSublist(inputNovaTarefa);
                             _controller.clear();
                             clicouNoCampo = false;
-                            logger.d("tarefa adicionada na sublista: $inputNovaTarefa");
+                            logger.d("tarefa adicionada na sublista: 34 $inputNovaTarefa");
                           } else {
                             _taskController.adicionarTarefa(inputNovaTarefa);
                             _controller.clear();

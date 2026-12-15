@@ -13,10 +13,7 @@ class ListTasksController {
   ); // estava abrindo o open box dinoov aaqui
   final _uuid = Uuid();
 
-  List<TaskListSublist> sublistTasks = [];
-
-  static Box<TaskListSublist> get taskSublist => // erro esta possivelmente na ma cconfiguração dessa parte
-      Hive.box<TaskListSublist>('TaskListSublist');
+  static Box<TaskListSublist> get taskSublist => Hive.box<TaskListSublist>('TaskListSublist'); // erro esta possivelmente na ma cconfiguração dessa parte
 
   Listtasks buscarListaPorId(String tituloOuId) {
     return listTasks.values.firstWhere(
@@ -58,7 +55,6 @@ class ListTasksController {
   }
 
   void addTaskInSublist(String titulo) {
-   
     TaskListSublist novaTarefa = TaskListSublist(
       id: _uuid.v4(),
       titulo: titulo,
